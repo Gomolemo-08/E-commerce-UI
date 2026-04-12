@@ -1,0 +1,41 @@
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Innovation at its core</div>
+    <h1>Building the <em>Future</em> of Digital Technology</h1>
+    <p>NovaTech Solutions delivers cutting-edge software, cloud infrastructure, and AI products to companies that refuse to stay ordinary.</p>
+    <div class="hero-btns">
+      <a routerLink="/products" class="btn btn-primary">Explore Products →</a>
+      <a routerLink="/about" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-tag">What we offer</div>
+  <h2 class="section-title">Highlights</h2>
+  <div class="divider"></div>
+
+  <div class="cards-grid">
+    <div class="card" *ngFor="let h of highlights">
+      <div class="card-icon">{{ h.icon }}</div>
+      <h3>{{ h.title }}</h3>
+      <p>{{ h.desc }}</p>
+    </div>
+  </div>
+
+  <div class="mission-block">
+    <div class="section-tag">Our Mission</div>
+    <h2 class="section-title">We exist to empower</h2>
+    <div class="divider"></div>
+    <p class="mission-text">Our mission is to democratise technology — making enterprise-grade software accessible to organisations of every size. We believe great software changes lives, and we build with that belief every single day.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat" *ngFor="let s of stats">
+      <div class="stat-number">{{ s.number }}</div>
+      <div class="stat-label">{{ s.label }}</div>
+    </div>
+  </div>
+</div>

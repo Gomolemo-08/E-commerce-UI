@@ -1,0 +1,50 @@
+:host { display: block; padding-top: 64px; }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.blog-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all .25s;
+}
+.blog-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(108,99,255,0.4);
+  box-shadow: 0 12px 40px rgba(108,99,255,0.1);
+}
+
+.blog-header {
+  height: 150px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+}
+
+.blog-body { padding: 1.5rem; }
+
+.blog-tag {
+  display: inline-block;
+  background: rgba(108,99,255,0.12);
+  color: var(--accent);
+  padding: 3px 12px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.blog-body h3 { font-size: 1.1rem; margin-bottom: 0.5rem; line-height: 1.4; }
+.blog-body p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+.blog-meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 1rem;
+  display: flex; gap: 1rem;
+}

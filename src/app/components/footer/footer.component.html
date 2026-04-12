@@ -1,0 +1,55 @@
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <!-- Brand col -->
+      <div class="footer-brand-col">
+        <div class="footer-brand" routerLink="/home">Nova<span>Tech</span> Solutions</div>
+        <p class="footer-tagline">Building the future of digital technology — from Cape Town to the world.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-pill">𝕏</a>
+          <a href="#" class="social-pill">in</a>
+          <a href="#" class="social-pill">ig</a>
+          <a href="#" class="social-pill">gh</a>
+        </div>
+      </div>
+
+      <!-- Pages col -->
+      <div class="footer-links-col">
+        <h4>Pages</h4>
+        <ul>
+          <li *ngFor="let page of pages">
+            <a [routerLink]="page.path">{{ page.label }}</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Products col -->
+      <div class="footer-links-col">
+        <h4>Products</h4>
+        <ul>
+          <li *ngFor="let product of products">
+            <a [routerLink]="product.path">{{ product.label }}</a>
+          </li>
+          <li><a routerLink="/products">View All →</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact col -->
+      <div class="footer-links-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><span class="footer-detail">📧 hello&#64;novatech.co.za</span></li>
+          <li><span class="footer-detail">📞 +27 21 555 0100</span></li>
+          <li><span class="footer-detail">📍 Cape Town, South Africa</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {{ currentYear }} NovaTech Solutions. All rights reserved.</span>
+      <span class="footer-flag">🇿🇦 Made in South Africa</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,23 @@
+<div class="section">
+  <div class="section-tag">Insights</div>
+  <h1 class="section-title">Blog &amp; News</h1>
+  <div class="divider"></div>
+  <p class="section-sub">Industry news, case studies, and announcements from the NovaTech team.</p>
+
+  <div class="blog-grid">
+    <div class="blog-card" *ngFor="let post of posts">
+      <div class="blog-header" [style.background]="post.gradient">
+        {{ post.emoji }}
+      </div>
+      <div class="blog-body">
+        <span class="blog-tag">{{ post.tag }}</span>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <div class="blog-meta">
+          <span>📅 {{ post.date | date:'d MMMM yyyy' }}</span>
+          <span>✍️ {{ post.author | uppercase }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

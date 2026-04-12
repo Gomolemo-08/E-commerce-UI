@@ -1,0 +1,29 @@
+<div class="section">
+  <div class="section-tag">Shop</div>
+  <h1 class="section-title">Our Products</h1>
+  <div class="divider"></div>
+  <p class="section-sub">Professional-grade software products built to scale with your business.</p>
+
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-img">
+        <img [src]="product.image" [alt]="product.name" (error)="onImgError($event, product.emoji)" />
+      </div>
+      <div class="product-body">
+        <h3>{{ product.name }}</h3>
+        <div class="product-price">{{ product.price | currency:'ZAR':'symbol':'1.0-0' }}</div>
+        <p class="product-desc">{{ product.shortDesc }}</p>
+        <div class="product-actions">
+          <a [routerLink]="['/products', product.id]" class="btn btn-outline btn-sm">View Details</a>
+          <button class="btn btn-success btn-sm" (click)="addToCart(product)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" [class.show]="showToast">
+  <span>✅</span>
+  <span>{{ toastMessage }}</span>
+</div>

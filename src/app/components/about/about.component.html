@@ -1,0 +1,42 @@
+<div class="section">
+  <div class="section-tag">Our story</div>
+  <h1 class="section-title">About NovaTech</h1>
+  <div class="divider"></div>
+
+  <div class="two-col">
+    <div>
+      <h3 class="sub-heading">Company History</h3>
+      <p class="body-text">Founded in 2012 in Cape Town, NovaTech Solutions began as a small web development consultancy with three passionate engineers. Over a decade later, we've grown into a full-service technology company with offices across Southern Africa.</p>
+      <p class="body-text" style="margin-top:1rem;">From our first e-commerce project to building AI-powered logistics platforms for multinational corporations, our journey has been defined by relentless innovation and commitment to our clients' success.</p>
+    </div>
+    <div>
+      <h3 class="sub-heading">Company Goals</h3>
+      <ul class="goals-list">
+        <li *ngFor="let goal of goals">{{ goal }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="values-section">
+    <h3 class="sub-heading">Our Values</h3>
+    <div class="values-grid">
+      <div class="value-item" *ngFor="let v of values">
+        <strong>{{ v.icon }} {{ v.title }}</strong>
+        <span>{{ v.desc }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <div class="section-tag">People</div>
+    <h2 class="section-title" style="font-size:1.8rem;">Meet the Team</h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card" *ngFor="let member of team">
+        <div class="team-avatar">{{ member.initials }}</div>
+        <h3>{{ member.name }}</h3>
+        <p>{{ member.role }}</p>
+      </div>
+    </div>
+  </div>
+</div>

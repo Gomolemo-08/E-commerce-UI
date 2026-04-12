@@ -1,0 +1,15 @@
+<div class="section">
+  <div class="section-tag">What we do</div>
+  <h1 class="section-title">Our Services</h1>
+  <div class="divider"></div>
+  <p class="section-sub">From strategy to deployment, NovaTech offers end-to-end technology services tailored to your business needs.</p>
+
+  <div class="services-grid">
+    <div class="service-card" *ngFor="let s of services">
+      <div class="service-num">{{ s.num }}</div>
+      <div class="service-icon">{{ s.icon }}</div>
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </div>
+  </div>
+</div>

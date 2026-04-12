@@ -1,0 +1,44 @@
+<nav>
+  <div class="nav-brand" routerLink="/home">Nova<span>Tech</span></div>
+
+  <div class="nav-links">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    <a routerLink="/services" routerLinkActive="active">Services</a>
+    <a routerLink="/blog" routerLinkActive="active">Blog</a>
+    <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+
+    <button class="cart-btn" (click)="toggleCart()">
+      🛒 Cart
+      <div class="cart-count">{{ cartService.count() }}</div>
+    </button>
+  </div>
+</nav>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" [class.open]="cartOpen()" (click)="toggleCart()">
+  <div class="cart-modal" (click)="$event.stopPropagation()">
+    <button class="cart-close" (click)="toggleCart()">✕</button>
+    <h2>🛒 Your Cart</h2>
+
+    <ng-container *ngIf="cartService.count() === 0; else hasItems">
+      <div class="cart-empty">Your cart is empty.</div>
+    </ng-container>
+
+    <ng-template #hasItems>
+      <div class="cart-item" *ngFor="let item of cartService.items(); let i = index">
+        <div class="cart-item-emoji">{{ item.emoji }}</div>
+        <div class="cart-item-info">
+          <strong>{{ item.name }}</strong>
+          <span>{{ item.price | currency:'ZAR':'symbol':'1.0-0' }}</span>
+        </div>
+        <button class="cart-remove" (click)="removeItem(i)">✕</button>
+      </div>
+
+      <div class="cart-total">
+        Total: <span>{{ cartService.total() | currency:'ZAR':'symbol':'1.0-0' }}</span>
+      </div>
+    </ng-template>
+  </div>
+</div>

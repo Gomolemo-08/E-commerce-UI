@@ -1,0 +1,45 @@
+<div class="section">
+  <a routerLink="/products" class="back-btn">← Back to Products</a>
+
+  <ng-container *ngIf="product; else notFound">
+    <div class="detail-wrap">
+      <div class="detail-img">
+        <img [src]="product.image" [alt]="product.name" (error)="onImgError($event, product.emoji)" />
+      </div>
+
+      <div class="detail-info">
+        <div class="section-tag">Product Details</div>
+        <h1>{{ product.name }}</h1>
+        <div class="detail-price">
+          {{ product.price | currency:'ZAR':'symbol':'1.0-0' }}
+          <span class="per-year">/ year</span>
+        </div>
+        <p class="detail-desc">{{ product.fullDesc }}</p>
+
+        <div class="detail-features">
+          <div class="feature-item">✅ 99.9% Uptime SLA</div>
+          <div class="feature-item">✅ 24/7 Priority Support</div>
+          <div class="feature-item">✅ Free Onboarding</div>
+          <div class="feature-item">✅ Cancel Anytime</div>
+        </div>
+
+        <button class="btn btn-success detail-cart-btn" (click)="addToCart()">
+          🛒 Add to Cart
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-template #notFound>
+    <div class="not-found">
+      <p>Product not found.</p>
+      <a routerLink="/products" class="btn btn-primary">Back to Products</a>
+    </div>
+  </ng-template>
+</div>
+
+<!-- Toast -->
+<div class="toast" [class.show]="showToast">
+  <span>✅</span>
+  <span>{{ toastMessage }}</span>
+</div>
